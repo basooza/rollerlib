@@ -1,0 +1,16 @@
+fields {
+  name: "breakfast"
+  expression: "[1d4 fruit] and [bread]."
+}
+fields {
+  name: "lunch"
+  expression: "[lunch]"
+}
+fields {
+  name: "snack"
+  expression: "Ima throw back an easy [1d4 meal]s, no problem."
+}
+fields {
+  name: "dinner"
+  expression: "[dinner]"
+}

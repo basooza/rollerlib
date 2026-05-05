@@ -1,0 +1,12 @@
+description_template: "A potion from {first_ingredient} and {second_ingredient}."
+
+fields:
+  first_ingredient:
+    expression: "[./potion_ingredients]"
+    export: true
+  second_ingredient:
+    expression: "[./potion_ingredients]"
+    export: true
+  potion_type:
+    expression: "[./potion_kinds]"
+    export: true

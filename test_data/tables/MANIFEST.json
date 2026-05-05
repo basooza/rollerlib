@@ -1,0 +1,42 @@
+{
+  "description": "Test tables.",
+  "tables": {
+    "breakfast": {
+      "description": "A table of breakfast meal options."
+    },
+    "bread": {
+      "description": "Various types of bread including rye, white, and sourdough."
+    },
+    "cheese": {
+      "description": "Different varieties of cheese for culinary use."
+    },
+    "dinner": {
+      "description": "Dinner meal options and combinations."
+    },
+    "fruit": {
+      "description": "A selection of common fruits including apples, bananas, strawberries, and more.",
+      "hidden": true
+    },
+    "lunch": {
+      "description": "Lunch meal options and combinations."
+    },
+    "meal": {
+      "description": "Basic meal descriptions and types."
+    },
+    "menu": {
+      "description": "A structured menu system with meal categories and options."
+    },
+    "unbalanced_table": {
+      "description": "A test table with uneven probability distributions for testing purposes."
+    },
+    "potion": {
+      "description": "A random magical potion."
+    },
+    "potion_kinds": {
+      "description": "Different kinds of potions."
+    },
+    "potion_ingredients": {
+      "description": "Ingredients that go into potions."
+    }
+  }
+}

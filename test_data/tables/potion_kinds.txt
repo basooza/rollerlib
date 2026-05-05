@@ -1,0 +1,7 @@
+Instantaneous. This potion's magic acts immediately and then fades, though effects may linger. For example, you might immediately shrink in size and remain in your diminished state indefinitely.
+Brief. This potion's magic acts only for a short time, generally ten or fewer minutes.
+Long. This potion's magic acts for at least four hours and possibly much longer.
+Object Oil. This potion is an oil applied to an object.
+Paste. This potion is a thick paste meant to be spread, i.e. does not work on whole things but rather surfaces and volumes.
+Transformation
+Mutation

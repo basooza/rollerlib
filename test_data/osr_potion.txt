@@ -1,0 +1,30 @@
+Acid Resistance - All incoming acid damage is reduced by 6 points. Lasts 30 minutes.
+Adulthood - Plants and animals instantly grow to their adult size and form.
+Alternate Self - You die and a version of yourself from an alternate reality is permanently summoned to your location to be your new replacement PC. This character is exactly like your previous character except they [d4]: 1 = are a different gender, 2 = are a different class, 3 = have opposite values and Convictions, 4 = are a different age.
+Anchoring - You cannot be moved from your location. If poured on an object, it cannot be moved from its location. If poured on a creature, it cannot move from its location if it fails a save. Lasts 30 minutes.
+Bottle Imp: Blue - Answers one question truthfully. Knows everything that Hell knows (which is damn near everything). If you eat it, or if it crawls down the throat of an intact corpse, it can possess that body for 30 minutes. Dies quickly upon contact with air. Can only answer questions that start with "why" or "how".
+Bounty - You gain 50 pounds. If poured on food, it erupts into 3d6 more servings of that food. Copies are delicious, fancy, and have none of the magical properties of the original food (if any). "Food" is limited to human food.
+Breathstealer - If you are caught in a breath attack, you can choose to inhale the breath attack, thereby negating it. You can hold it in you for as long as you can hold your breath, then breath out the breath attack normally. Also works on strong wings and gases. You are immune to any negative effects of inhaled things. If you can kiss someone, you can suck out their breath, and they take 3d6 non-lethal damage. Lasts 30 minutes, or until used.
+Deep Sleep - You sleep for 30 minutes and cannot be awoken by any means. This refreshes you as if it were a full night's sleep.
+Echolocation - You gain echolocation 50'. You are blind. Lasts 30 minutes.
+Extra Arm - You grow an extra arm. It is awkwardly placed. If you use it to attack, it gets -4 to hit and deal half damage. Otherwise, it can do anything an extra arm could do.
+Golden Dreams - You have a brief vision of all of the treasure hoards in the dungeon, with all of the major items described briefly but accurately.  If poured out on the floor, it creates an illusion of a small pile of treasure, which lasts for 30 minutes.
+Hide From Animals - Animals cannot see you, hear you, or notice you by any means. Lasts 30 minutes or until you do something (except movement).
+Jaunt - Teleports you to a random room (if in a dungeon/building), a random building (if in a city), or a random location (if on the overworld). If poured on an object, does the same thing.
+Lantern Eyes - Your eyes emit light as if they were a bullseye lantern (narrow cone 60'). At one point during this potion's duration, you can choose to have X-ray vision for 1 round. Lasts 30 minutes.
+Lycanthropy - You contract lycanthropy.
+Magpie Charm - All silver objects within eyesight are teleported into your backpack. All local birds are enraged and will convene at your location to attack you (4-in-6 chance of a hostile swarm of birds arriving in 10 minutes, 100% chance of aggressive poop-bombing campaign for the week to come). This also works on very large silver objects, with potentially disastrous results.
+Postpone - While this potion is active, HP damage that you take is postponed until after the potion elapses. Lasts 1d6 rounds.
+Snake Arm - Your arm turns into a python. If you attack with it, it has Attack 14, Strength 14, and deals 1d8+1 damage + grab. Lasts 1d6 rounds.
+Sovereign Grease - Surfaces coated with this become perfectly frictionless. Coats an area about 5' in diameter. Nearly invisible when spread thin. If drank, negates the effects of anything you ingest for the rest of the day; food, edible poisons, and potions will have no effect—they just pass right through you.
+The Hero - You are possessed by the spirit of Braddon the Breaker, a legendary hero who was eventually devoured by an alchemical ooze. He is honorable, cheerful, and boastful. You replace all of your class abilities with those of a level 6 Fighter. This lasts 30 minutes of until you fail to roleplay Braddon.
+The Great Gambler - You are possessed by the spirit of Amashak the Evergreen, the greatest gambler who ever lived, and who was eventually devoured by an alchemical ooze. She is pragmatic, calculating, and flirtatious. Your d20 rolls are instead handled by coin flips. On a heads, treat it like a natural 1. On a tails, treat it like a natural 20. Lasts 30 minutes or until you fail to roleplay Amashak.
+Transformation: Gecko - You turn into a tiny gecko, 2" long. You can climb on walls and speak with reptiles. Your gear transforms with you. Lasts 30 minutes.
+
+Your task is to create a magic potion from two ingredients.  The first ingredient provides the potion's main effect. The second ingredient provides the form the effect takes. For example, if the first ingredient is the scale of a red dragon, main effects might draw on themes of fire or defense. If the second ingredient is the ectoplasm of a will o' wisp, we might look to express the main effect through etherealness or light.  The result might be a Potion of Coruscating Aura that wards off attackers with a searing light.
+
+Refer to the list above for more examples of good potions. Keep the description of their effects short and punchy.
+
+First ingredient: {potion#first_ingredient}
+Second ingredient: {potion#second_ingredient}
+Potion Type: {potion#potion_type}

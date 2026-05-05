@@ -1,0 +1,15 @@
+EXAMPLES
+Decree of Ligneous Dissolution
+Wood, linen, cotton, rope, and other plant- or fungus-derived matter is annihilated by a wave of entropic force that washes through an area near the caster. The mage targets a point within one hundred feet per caster level and designates a number of contiguous 10-foot cubes within that area equal to or less than their caster level. All non-magical plant matter within that area immediately erodes away to dust. Enchanted objects of plant matter cannot be affected, but ordinary plant-based clothing, bows, or wooden-hafted weapons will be destroyed. If used against plant-based monsters, the spell does 1d10 damage per caster level, with a Fortitude save for half.
+
+Bramble Burrows
+The spell digs a burrow under gramble or other undergrowth, and despite the bareness it is a safe and warm refuge. The entrance is privy only to the caster's eyes, but they can guide in up to 1 person per caster level. A back exit leads 1d6 miles in the direction of the caster's choice: the caster does not now exactly where, but the exit ust be hidden by vegetation. The burrow starts to collapse after 1 day or when the caster leaves it.
+
+Invocation of Subterranean Gullets
+All tunnels, pits, and lacunae are the mouths, throats, and visceral spaces of the greater earth god Maxilor. The sorcerer may command the instantaneous opening of such a void in stone or rock, either horizontally (as a tunnel) or vertically (as a pit) to a depth of 10 feet per sorcerer level. The stone slowly returns to its former configuration, and will have closed completely (crushing any within) by the end of the spell.
+
+Genoplasm
+The sorcerer's touch causes the chaotic workings of life to permeate contiguous nonliving matter, approximately the size of one human per level. One turn of contact leads to softening and weakness, as veins, entrails, and other organic appurtenances metastasize, and after three turns of contact, the matter collapses entirely into warm, pulsing slime. During each turn ofcontact, there is a 1 in 6 chance of the transforming matter spawning some hitherto unseen organism, though such spawns are almost certainly unviable. Furthermore, living creatures touched during the workings of this spell are subject to mutation ifa saving throw is failed. 
+
+TASK
+Write a description for the following spell: {RESULT_FIRST_LINE}. Use the design philosophy of the Old School Revival. The spell should be specific, powerful, and highly esoteric or weird. Draw thematic inspiration from the works of China Miéville. See the examples provided above. Be concise; write only a single paragraph.

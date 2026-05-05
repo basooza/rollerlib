@@ -1,0 +1,3 @@
+1d4 eggs and sausages
+a fruit salad of [2d6 fruit]
+[bread] with jam
