@@ -1,9 +1,9 @@
-import { Library } from "./library";
 import { rollDice } from "./dice";
 import { parseExpression, type Part } from "./expression";
 import {
   type GeneratedObject,
   type ObjectTemplate,
+  type EvaluatorLibrary,
   getDescription,
 } from "./types";
 
@@ -20,7 +20,7 @@ export type EvaluationNode =
   | { type: "template"; template: string; id: number; fields: Record<string, EvaluationNode[]>; description: EvaluationNode[] };
 
 
-export function roll(library: Library, expression: string): string {
+export function roll(library: EvaluatorLibrary, expression: string): string {
   const parts = parseExpression(expression);
   return formatPretty(evaluate(library, parts)).trim();
 }
@@ -29,7 +29,7 @@ export interface EvaluationResult {
   nodes: EvaluationNode[];
 }
 
-export function evaluate(library: Library, parts: Part[], sourceTableName?: string): EvaluationResult {
+export function evaluate(library: EvaluatorLibrary, parts: Part[], sourceTableName?: string): EvaluationResult {
   const nodes: EvaluationNode[] = [];
   for (const part of parts) {
     switch (part.type) {
@@ -56,7 +56,7 @@ export function evaluate(library: Library, parts: Part[], sourceTableName?: stri
   return { nodes };
 }
 
-function evaluateTableReference(library: Library, tableReference: string, sourceTableName?: string): EvaluationNode {
+function evaluateTableReference(library: EvaluatorLibrary, tableReference: string, sourceTableName?: string): EvaluationNode {
   const resolvedRef = library.resolve(tableReference, sourceTableName);
   if (library.isTemplate(resolvedRef)) {
     const template = library.getTemplate(resolvedRef);
@@ -69,7 +69,7 @@ function evaluateTableReference(library: Library, tableReference: string, source
   }
 }
 
-function evaluateTemplate(library: Library, template: ObjectTemplate): EvaluationNode {
+function evaluateTemplate(library: EvaluatorLibrary, template: ObjectTemplate): EvaluationNode {
   const fields: Record<string, EvaluationNode[]> = {};
   const formattedFields: Record<string, string> = {};
   const id = nextId();
@@ -95,7 +95,7 @@ function evaluateTemplate(library: Library, template: ObjectTemplate): Evaluatio
   return { type: "template", template: template.name, id, fields, description };
 }
 
-function evaluateComplexExpression(library: Library, diceExpression: string, tableReference: string, sourceTableName?: string): EvaluationNode {
+function evaluateComplexExpression(library: EvaluatorLibrary, diceExpression: string, tableReference: string, sourceTableName?: string): EvaluationNode {
   const count = rollDice(diceExpression);
   if (count <= 0) {
     throw new Error(`Dice result is not positive: ${count}`);

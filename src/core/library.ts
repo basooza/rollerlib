@@ -6,16 +6,22 @@ import type {
   SimpleTable,
   WeightedTable,
   WeightedTableRow,
+  EvaluatorLibrary,
 } from "./types";
 import { rollDice } from "./dice";
+import { roll } from "./evaluate";
 
-export class Library {
+export class Library implements EvaluatorLibrary {
   private simpleTables = new Map<string, SimpleTable>();
   private weightedTables = new Map<string, WeightedTable>();
   private templates = new Map<string, ObjectTemplate>();
   private items = new Map<string, ContentItem>();
   private directoryDescriptions = new Map<string, string>();
   private hidden = new Set<string>();
+
+  roll(expression: string): string {
+    return roll(this, expression);
+  }
 
   registerSimpleTable(table: SimpleTable, description = "", hidden = false): void {
     this.simpleTables.set(table.name, table);

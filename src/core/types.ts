@@ -1,5 +1,26 @@
 export type ContentKind = "simple_table" | "weighted_table" | "object_template";
 
+/**
+ * This interface defines the set of operations required by the evaluation engine
+ * to resolve references and draw data from a content library (Library).
+ *
+ * This interface exists to decouple the execution logic (in evaluate.ts) from the
+ * concrete storage implementation (in library.ts), preventing circular dependencies.
+ *
+ * It contains methods like `draw` and `resolve` because evaluation needs to
+ * recursively fetch new expressions from the library as it processes a template or table.
+ */
+export interface EvaluatorLibrary {
+  /** Resolves a relative table reference to an absolute path. */
+  resolve(reference: string, source?: string | null): string;
+  /** Checks if a name refers to an object template. */
+  isTemplate(name: string): boolean;
+  /** Retrieves a template definition by name. */
+  getTemplate(name: string): ObjectTemplate;
+  /** Draws a random entry from a simple or weighted table. */
+  draw(name: string): string;
+}
+
 export interface ContentItem {
   name: string;
   kind: ContentKind;
