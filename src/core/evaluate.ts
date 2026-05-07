@@ -19,17 +19,14 @@ export type EvaluationNode =
   | { type: "complex_lookup"; count: number; table: string; id: number; children: EvaluationNode[][] }
   | { type: "template"; template: string; id: number; fields: Record<string, EvaluationNode[]>; description: EvaluationNode[] };
 
-export interface EvaluationResult {
-  nodes: EvaluationNode[];
+
+export function roll(library: Library, expression: string): string {
+  const parts = parseExpression(expression);
+  return formatPretty(evaluate(library, parts)).trim();
 }
 
-export function evaluateToString(
-  library: Library,
-  parts: Part[],
-  sourceTableName?: string,
-): string {
-  const result = evaluate(library, parts, sourceTableName);
-  return formatPretty(result);
+export interface EvaluationResult {
+  nodes: EvaluationNode[];
 }
 
 export function evaluate(library: Library, parts: Part[], sourceTableName?: string): EvaluationResult {
