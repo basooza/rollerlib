@@ -1,14 +1,11 @@
 import type {
   ContentItem,
   ContentKind,
-  GeneratedObject,
   ObjectTemplate,
   SimpleTable,
   WeightedTable,
-  WeightedTableRow,
   EvaluatorLibrary,
 } from "./types";
-import { rollDice } from "./dice";
 import { roll } from "./evaluate";
 
 export class Library implements EvaluatorLibrary {
@@ -125,7 +122,7 @@ export class Library implements EvaluatorLibrary {
 
   private drawWeightedTable(table: WeightedTable): string {
     const totalWeight = table.rows.reduce((sum, row) => sum + row.weight, 0);
-    let randomWeight = Math.floor(Math.random() * totalWeight) + 1;
+    const randomWeight = Math.floor(Math.random() * totalWeight) + 1;
     let currentWeight = 0;
     for (const row of table.rows) {
       currentWeight += row.weight;

@@ -5,8 +5,6 @@ import { z } from "zod";
 import { Library } from "../core/library";
 import type {
   ObjectTemplate,
-  SimpleTable,
-  WeightedTable,
   WeightedTableRow,
 } from "../core/types";
 
@@ -133,10 +131,10 @@ function readManifest(
 
   if (!manifest.tables) return;
 
-  for (const [tableName, tableInfo] of Object.entries(manifest.tables) as [string, any][]) {
+  for (const [tableName, tableInfo] of Object.entries(manifest.tables) as [string, { description?: string; hidden?: boolean }][]) {
     const fullTableName = dirPath ? `${dirPath}/${tableName}` : tableName;
 
-    if (tableInfo.description) {
+    if (typeof tableInfo.description === "string") {
       library.setItemDescription(fullTableName, tableInfo.description);
     }
 

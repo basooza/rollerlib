@@ -1,21 +1,17 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { Library } from "../core/library";
 import type {
-  SimpleTable,
-  WeightedTable,
   WeightedTableRow,
   ObjectTemplate,
 } from "../core/types";
 import {
   validate,
   ValidationException,
-  ValidationReport,
-  type ValidationErrorKind,
 } from "../core/validation";
 
 describe("validation", () => {
   let library: Library;
-  let consoleSpy: any;
+  let consoleSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     library = new Library();

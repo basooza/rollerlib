@@ -15,7 +15,7 @@ export interface Part {
   tableReference?: string;
 }
 
-export function parseExpression(content: string, sourceTableName?: string): Part[] {
+export function parseExpression(content: string, _sourceTableName?: string): Part[] {
   const parts: Part[] = [];
   let remaining = content;
 

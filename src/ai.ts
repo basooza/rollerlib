@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { generateText } from "ai";
 import type { EvaluationResult } from "./core/evaluate";
 import { extractObjects, formatPretty } from "./core/evaluate";

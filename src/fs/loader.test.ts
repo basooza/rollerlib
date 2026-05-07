@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from "vitest";
 import { randomUUID } from "node:crypto";
 import { writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { Library } from "../core/library";
 import { loadLibrary, loadLibraryFromSources } from "../fs/loader";
 
 function tmpDir(): string {

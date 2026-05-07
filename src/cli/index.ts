@@ -11,9 +11,11 @@ import { generateAICompletion } from "../ai";
 import { rollDice } from "../core/dice";
 import { generatedObjectToString } from "../core/types";
 
-function buildSources(args: any): string[] {
-  if (args.source && args.source.length > 0) {
-    return Array.isArray(args.source) ? args.source : [args.source];
+function buildSources(args: Record<string, unknown>): string[] {
+  if (args.source && Array.isArray(args.source)) {
+    return args.source.map(String);
+  } else if (args.source) {
+    return [String(args.source)];
   }
   return [];
 }
@@ -33,15 +35,15 @@ cli
   .option("--debug", "Print debug info")
   .option("-p, --prompt <name>", "Prompt file for AI completion")
   .option("--model <name>", "AI model to use")
-  .action(async (expression: string, options: any) => {
+  .action(async (expression: string, options: Record<string, unknown>) => {
     if (options.debug) console.debug = console.log;
 
     const sources = buildSources(options);
     let library;
     try {
       library = loadLibraryFromSources(sources);
-    } catch (err: any) {
-      console.error(`Error: ${err.message}`);
+    } catch (err: unknown) {
+      console.error(`Error: ${err instanceof Error ? err.message : String(err)}`);
       process.exit(1);
     }
     validate(library);
@@ -69,12 +71,12 @@ cli
         process.exit(1);
       }
       try {
-        const modelName = options.model;
+        const modelName = String(options.model);
         console.log(`\n--- AI Completion (${modelName}) ---`);
-        const completion = await generateAICompletion(result, options.prompt, modelName);
+        const completion = await generateAICompletion(result, String(options.prompt), modelName);
         console.log(completion);
-      } catch (err: any) {
-        console.error(`AI generation failed: ${err.message}`);
+      } catch (err: unknown) {
+        console.error(`AI generation failed: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
   });
@@ -84,11 +86,11 @@ cli
   .option("--count <count>", "Number of picks", { default: "1" })
   .option("--unique", "Ensure picked values are unique")
   .option("--seed <seed>", "Seed RNG for reproducible picks")
-  .action((values: string[], options: any) => {
+  .action((values: string[], options: Record<string, unknown>) => {
     if (options.seed) {
       // Seed isn't directly settable with Math.random, but we use a simple hash
       // For deterministic testing, use the seed to shuffle
-      const seed = Number.parseInt(options.seed, 10);
+      const seed = Number.parseInt(String(options.seed), 10);
       if (!Number.isNaN(seed)) {
         // Simple seeded random using mulberry32
         let state = seed;
@@ -112,10 +114,10 @@ cli
     return runPick(values, options);
   });
 
-function runPick(values: string[], options: any): void {
+function runPick(values: string[], options: Record<string, unknown>): void {
   let count: number;
   try {
-    count = parseCount(options.count);
+    count = parseCount(String(options.count));
   } catch {
     console.error(
       `Error: '${options.count}' is not a valid integer or dice expression`,
@@ -155,13 +157,13 @@ function runPick(values: string[], options: any): void {
 cli
   .command("list [directory]", "List available tables")
   .option("--source <path>", "Table source directory (can repeat)")
-  .action((directory: string | undefined, options: any) => {
+  .action((directory: string | undefined, options: Record<string, unknown>) => {
     const sources = buildSources(options);
     let library;
     try {
       library = loadLibraryFromSources(sources);
-    } catch (err: any) {
-      console.error(`Error: ${err.message}`);
+    } catch (err: unknown) {
+      console.error(`Error: ${err instanceof Error ? err.message : String(err)}`);
       process.exit(1);
     }
 
@@ -202,7 +204,6 @@ cli
       }
     } else {
       const descriptions = library.getDescriptions();
-      const templateNames = library.getTemplateNames();
 
       console.log("Tables:");
       for (const tableName of [...descriptions.keys()].sort()) {

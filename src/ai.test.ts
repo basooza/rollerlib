@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { Library } from "./core/library";
 import { parseExpression } from "./core/expression";
-import { evaluate, formatPretty } from "./core/evaluate";
-import { buildPromptVariables, loadPromptTemplate, populatePromptVariables } from "./ai";
+import { evaluate } from "./core/evaluate";
+import { buildPromptVariables, populatePromptVariables } from "./ai";
 
 describe("buildPromptVariables", () => {
   it("extracts RESULT_FIRST_LINE", () => {
