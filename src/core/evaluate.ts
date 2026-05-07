@@ -23,16 +23,16 @@ export interface EvaluationResult {
   nodes: EvaluationNode[];
 }
 
-export function evaluate(
+export function evaluateToString(
   library: Library,
   parts: Part[],
   sourceTableName?: string,
-): EvaluationResult {
-  const nodes = evaluateParts(library, parts, sourceTableName);
-  return { nodes };
+): string {
+  const result = evaluate(library, parts, sourceTableName);
+  return formatPretty(result);
 }
 
-function evaluateParts(library: Library, parts: Part[], sourceTableName?: string): EvaluationNode[] {
+export function evaluate(library: Library, parts: Part[], sourceTableName?: string): EvaluationResult {
   const nodes: EvaluationNode[] = [];
   for (const part of parts) {
     switch (part.type) {
@@ -56,7 +56,7 @@ function evaluateParts(library: Library, parts: Part[], sourceTableName?: string
         break;
     }
   }
-  return nodes;
+  return { nodes };
 }
 
 function evaluateTableReference(library: Library, tableReference: string, sourceTableName?: string): EvaluationNode {
@@ -67,7 +67,7 @@ function evaluateTableReference(library: Library, tableReference: string, source
   } else {
     const expressionStr = library.draw(resolvedRef);
     const childParts = parseExpression(expressionStr, resolvedRef);
-    const children = evaluateParts(library, childParts, resolvedRef);
+    const children = evaluate(library, childParts, resolvedRef).nodes;
     return { type: "lookup", table: tableReference, id: nextId(), children };
   }
 }
@@ -79,7 +79,7 @@ function evaluateTemplate(library: Library, template: ObjectTemplate): Evaluatio
 
   for (const [fieldName, field] of Object.entries(template.fields)) {
     const fieldParts = parseExpression(field.expressionStr, template.name);
-    const fieldNodes = evaluateParts(library, fieldParts, template.name);
+    const fieldNodes = evaluate(library, fieldParts, template.name).nodes;
     fields[fieldName] = fieldNodes;
     formattedFields[fieldName] = formatPretty(fieldNodes);
   }
@@ -118,7 +118,7 @@ function evaluateComplexExpression(library: Library, diceExpression: string, tab
     } else {
       const expressionStr = library.draw(resolvedRef);
       const childParts = parseExpression(expressionStr, resolvedRef);
-      children.push(evaluateParts(library, childParts, resolvedRef));
+      children.push(evaluate(library, childParts, resolvedRef).nodes);
     }
   }
 

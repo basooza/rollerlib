@@ -34,11 +34,3 @@ describe("populatePromptVariables", () => {
     expect(result).toBe("apples and oranges");
   });
 });
-
-describe("loadPromptTemplate", () => {
-  it("loads a prompt file", () => {
-    const content = loadPromptTemplate("test");
-    expect(content).toBeDefined();
-    expect(content.length).toBeGreaterThan(0);
-  });
-});

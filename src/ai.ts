@@ -32,18 +32,7 @@ export function populatePromptVariables(
 }
 
 export function loadPromptTemplate(promptFile: string): string {
-  // First try to load as a direct path
-  try {
-    return readFileSync(promptFile, "utf-8");
-  } catch {
-    // Fallback to prompts/ directory
-    const promptPath = join("prompts", `${promptFile}.txt`);
-    try {
-      return readFileSync(promptPath, "utf-8");
-    } catch {
-      throw new Error(`Could not load prompt template '${promptFile}' from prompts/ directory or as a direct file path.`);
-    }
-  }
+  return readFileSync(promptFile, "utf-8");
 }
 
 export async function generateAICompletion(

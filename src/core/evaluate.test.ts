@@ -1,22 +1,22 @@
 import { describe, it, expect } from "vitest";
 import { Library } from "../core/library";
 import { parseExpression } from "../core/expression";
-import { evaluate, formatPretty, formatVerbose } from "../core/evaluate";
+import { evaluate, evaluateToString, formatPretty, formatVerbose } from "../core/evaluate";
 import { loadLibrary } from "../fs/loader";
 
 describe("evaluate", () => {
   it("evaluates a simple string expression", () => {
     const lib = new Library();
     const parts = parseExpression("hello world");
-    const result = evaluate(lib, parts);
-    expect(formatPretty(result)).toBe("hello world");
+    const result = evaluateToString(lib, parts);
+    expect(result).toBe("hello world");
   });
 
   it("evaluates dice expression", () => {
     const lib = new Library();
     const parts = parseExpression("Roll 1d4 damage");
-    const result = evaluate(lib, parts);
-    expect(formatPretty(result)).toMatch(/^Roll \d damage$/);
+    const result = evaluateToString(lib, parts);
+    expect(result).toMatch(/^Roll \d damage$/);
   });
 });
 
@@ -24,8 +24,7 @@ describe("evaluate with test tables", () => {
   it("evaluates table reference", () => {
     const lib = loadLibrary("test_data/tables");
     const parts = parseExpression("[bread]");
-    const result = evaluate(lib, parts);
-    const resultStr = formatPretty(result);
+    const resultStr = evaluateToString(lib, parts);
     expect(["hearty rye", "pillowy white bread", "tangy sourdough"]).toContain(
       resultStr,
     );
@@ -34,8 +33,8 @@ describe("evaluate with test tables", () => {
   it("evaluates nested table references", () => {
     const lib = loadLibrary("test_data/tables");
     const parts = parseExpression("[breakfast]");
-    const result = evaluate(lib, parts);
-    expect(formatPretty(result).length).toBeGreaterThan(0);
+    const result = evaluateToString(lib, parts);
+    expect(result.length).toBeGreaterThan(0);
   });
 
   it("evaluates complex expression", () => {
